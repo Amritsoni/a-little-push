@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Push</title>
+<meta name="description" content="Stuck today? Get one kind, slightly funny push and a 10-minute next step.">
+<meta property="og:title" content="A Little Push">
+<meta property="og:description" content="One kind push for a stuck day.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23ff8a4c'/></svg>">
+<style>
+:root{--bg:#fbf7f2;--fg:#17151c;--muted:#655f6b;--card:#ffffffcc;--line:#17151c1a;--a:#c2450f;--b:#6d4aff;--c:#ff8a4c}
+:root[data-theme=dark]{--bg:#0b0a10;--fg:#f5f2f8;--muted:#a8a2b3;--card:#1a1822cc;--line:#ffffff1a;--a:#ffa066;--b:#a58bff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px max(16px,calc((100vw - 1000px)/2));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:5;font-weight:700}
+button,.btn{font:inherit;cursor:pointer;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px 20px;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0002}
+.primary{background:linear-gradient(120deg,#c2450f,#6d4aff);color:#fff;border:0;font-weight:600}
+.hero{height:190vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:0 16px}
+.orb{position:absolute;width:min(70vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffd08a,#ff8a4c 40%,#6d4aff 68%,transparent 72%);filter:blur(30px);opacity:.45;transform:translateY(calc(30vh - var(--p,0)*55vh)) scale(calc(1 + var(--p,0)*.9))}
+.hero-text{position:relative;transform:scale(calc(1 - var(--p,0)*.15));opacity:calc(1.3 - var(--p,0)*1.5)}
+h1{font-size:clamp(3rem,12vw,8rem);line-height:1;letter-spacing:-.04em;margin-bottom:20px}
+h1 span,.grad{background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:16px}
+.sub{color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.35rem);max-width:34ch;margin:0 auto 28px}
+section{max-width:1000px;margin:auto;padding:90px 16px}
+.story{font-size:clamp(1.7rem,5vw,3.2rem);font-weight:700;line-height:1.3;letter-spacing:-.02em}
+.story span{opacity:.15;transition:opacity .3s}.story span.on{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:28px}
+.mood{border-radius:24px;text-align:left;padding:18px;background:var(--card)}
+.mood b{display:block;font-size:1.2rem}.mood small{color:var(--muted)}
+.mood i{font-style:normal;font-size:2.2rem}
+.mood{transition:filter .4s,opacity .4s,transform .4s,box-shadow .2s}
+.mood[aria-pressed=true]{outline:3px solid var(--b);transform:scale(1.03)}
+.picked .mood[aria-pressed=false]{filter:blur(3px);opacity:.35;transform:scale(.95)}
+.picked .mood[aria-pressed=false]:hover,.picked .mood[aria-pressed=false]:focus-visible{filter:none;opacity:.9}
+.answer{scroll-margin-top:90px;margin-top:24px;border:1px solid var(--line);border-radius:28px;background:var(--card);padding:clamp(22px,5vw,44px);min-height:230px}
+.answer p.big{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:600;line-height:1.35}
+.feel{color:var(--muted);font-size:1.1rem;margin-bottom:10px}
+.task{margin:18px 0;padding-left:14px;border-left:4px solid var(--c)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
+.song{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px;border:1px solid var(--line);border-radius:20px}
+.song small{display:block;color:var(--muted)}.song b{display:block;font-size:1.2rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.fields label{color:var(--muted);font-size:.95rem}
+select,input{display:block;width:100%;margin-top:4px;padding:12px 16px;font:inherit;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.badge{display:inline-block;margin-bottom:12px;padding:4px 14px;border-radius:99px;border:1px solid var(--a);color:var(--a);font-size:.9rem}
+.badge:empty{display:none}
+.answer p.big.long{font-size:1.15rem;font-weight:500;line-height:1.6}
+li,.big{overflow-wrap:anywhere}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+textarea{width:100%;min-height:110px;margin:12px 0;padding:16px;font:inherit;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+ul{list-style:none}li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.js .reveal{opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+footer{text-align:center;color:var(--muted);padding:40px 16px 60px;border-top:1px solid var(--line);font-size:.95rem}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero{height:auto}.stick{position:relative}.orb,.hero-text{transform:none;opacity:1}.orb{opacity:.35}.js .reveal{opacity:1;transform:none}.story span{opacity:1}}
+</style>
+</head>
+<body>
+<nav><span>● A Little Push</span><button id="theme" aria-label="Switch light or dark theme">◐ Theme</button></nav>
+
+<header class="hero" id="hero">
+  <div class="stick">
+    <div class="orb"></div>
+    <div class="hero-text">
+      <h1>A Little<br><span>Push.</span></h1>
+      <p class="sub">For the days when you are stuck, tired, or a bit off track.</p>
+      <a class="btn primary" href="#push">Give me a push</a>
+    </div>
+  </div>
+</header>
+
+<section><p class="story" id="story">Everyone goes off track sometimes. You don't need a perfect plan today. You need one kind word, one small step, and maybe one silly smile. Then we go again.</p></section>
+
+<section id="push" class="reveal">
+  <h2>How is your <span class="grad">day?</span></h2>
+  <div class="grid" id="moods"></div>
+  <div class="answer" id="answer" aria-live="polite"><p class="big">Pick one above. No wrong answers. Nobody is left out.</p></div>
+</section>
+
+<section class="reveal">
+  <h2>What helped <span class="grad">you?</span></h2>
+  <p class="sub" style="margin:0">Write the push you wish someone had given you.</p>
+  <div class="fields">
+    <label>Mood for this push<select id="mood"></select></label>
+    <label>Your name (optional)<input id="who" maxlength="30" autocomplete="nickname"></label>
+  </div>
+  <label for="mine" hidden>Your push</label>
+  <textarea id="mine" maxlength="2000" aria-describedby="count" placeholder="When I was stuck, what helped me was..."></textarea>
+  <p id="count" style="color:var(--muted);font-size:.9rem;text-align:right;margin:-6px 0 12px">0 / 200 words</p>
+  <div class="row"><button class="primary" id="save">Save my push</button><button id="send">Send it to the creator</button></div>
+  <p id="note" role="status" style="color:var(--muted);margin-top:10px">Save keeps it only on your device. If you send it, the creator may publish it with your name, so please leave out private details.</p>
+  <ul id="list"></ul>
+</section>
+
+<section id="loved" hidden>
+  <h2>Loved by the <span class="grad">creator</span></h2>
+  <ul id="lovedList"></ul>
+</section>
+
+<footer>
+  <p>Made with care (and a little craziness) by <span id="creator">a friend</span>.</p>
+  <p>This is friendly encouragement, not professional help. If things feel very heavy or unsafe, please talk to someone you trust, or in India call Tele-MANAS on <a href="tel:14416" style="color:inherit">14416</a>.</p>
+</footer>
+
+<script>
+// ===== EDIT THIS PART =====
+const CONFIG = {
+  creator: "a friend",   // your name
+  accessKey: ""          // free key from web3forms.com, so pushes reach your email
+};
+const MOODS = [
+  {icon:"🧭",name:"Off track",hint:"I lost my direction",pushes:[
+    ["Even Google Maps says 'rerouting' without shouting at you. Be that polite to yourself.", "Write the one thing that matters this week.", "You took a turn you didn't plan, and it's bothering you."],
+    ["You are not back at zero. You are back with experience.", "Restart the smallest habit you dropped, for 10 minutes.", "It feels like all your effort got wiped out."],
+    ["A wrong turn is still a tour. Now you know that road.", "Note one thing this detour taught you.", "You feel you wasted time going the wrong way."],
+    ["You don't need the whole map. The next signboard is enough.", "Decide only your very next step.", "You can't see where this is going, and it's scary."],
+    ["Monday is not the only day allowed for fresh starts.", "Restart one thing right now, in a tiny way.", "You keep waiting for the right day to begin again."],
+    ["Lost your routine? It didn't block you. It's waiting.", "Do just the first two minutes of it.", "Your routine slipped, and going back feels awkward."],
+    ["Trains change tracks on purpose. Maybe you can too.", "Write what you actually want now.", "You're not even sure this is what you wanted."],
+    ["Comparing your journey to others is reading the wrong ticket.", "Write one thing you can do today that you couldn't last year.", "Everyone else seems to be moving faster than you."],
+    ["Big goals get scary when you stare at them.", "Cut one goal into three small pieces.", "Your goal looks so big that you keep looking away."],
+    ["You drifted. That's human. Now paddle a little.", "Finish one small pending thing.", "You can't say when it happened, but you drifted."],
+    ["Old plan not working? Update it. Even apps get version 2.", "Change one line of your plan.", "Your plan stopped working and you feel stuck with it."],
+    ["Guilt is a bad driver. Don't give it the steering wheel.", "Replace one \"I should have\" with \"Next I will\".", "You keep telling yourself \"I should have\"."],
+    ["One skipped day is a comma, not a full stop.", "Do today's smallest version.", "You missed a day, then another, and felt like quitting."],
+    ["Too many goals is like chasing five autos at once.", "Pick one goal for this week.", "You're chasing many things and finishing none."],
+    ["Your future self doesn't need perfect. Just a little help.", "Do one favour for tomorrow's you.", "You're worried you're letting your future down."],
+    ["Distraction won this round. There are more rounds.", "Keep your phone in another room for 10 minutes.", "You sat down to work and lost an hour somewhere else."],
+    ["Sometimes off track means the track needed checking.", "Ask yourself why you started, and write one line.", "A voice asks, \"Why am I even doing this?\""],
+    ["Good people also lose direction. They just ask the way.", "Message one person you trust for their view.", "You feel you should know the way by now."],
+    ["You can't edit yesterday. Today is still in draft mode.", "Plan only the next three hours.", "Something from yesterday is still replaying in your head."],
+    ["The messy middle is where most stories live.", "Write where you are now, honestly and kindly.", "You're somewhere between where you were and where you want to be."],
+    ["Motivation is late again. Start without it.", "Set a 5-minute timer and begin.", "You're waiting to feel motivated, and it isn't coming."],
+    ["Small steps look silly until you turn around and see the distance.", "List three small wins from this month.", "It feels like you're hardly moving."],
+    ["No need to run to catch up. Walking also reaches.", "Choose a pace you can repeat tomorrow.", "You feel late, like you have to catch up fast."],
+    ["Saying yes to everything is how tracks get tangled.", "Politely postpone one extra thing.", "Your plate is full of things you couldn't refuse."],
+    ["A clean desk won't fix life, but it's a decent opening move.", "Clear one small corner.", "Everything around you feels as scattered as you do."],
+    ["Your dream is not expired. Check the label: no date.", "Read or watch one thing about it.", "There's a dream you stopped talking about."],
+    ["Stuck on the best choice? A good one that moves beats it.", "Pick one option and try it for a day.", "You're so busy finding the best option that nothing starts."],
+    ["Restarting is a skill. You're practising it right now.", "Name what usually stops you and one way around it.", "You've restarted so often that you're tired of restarting."],
+    ["Don't carry all of last week into this one.", "Cross out one task that no longer matters.", "Last week is still sitting on your shoulders."],
+    ["The GPS needs your location first. So do you.", "Write: where I am, where I want to go.", "You want to move, but you're not sure from where."],
+    ["Someone else's shortcut may not suit your road.", "Choose the method that feels doable to you.", "What worked for others just isn't working for you."],
+    ["You came looking for a push. That already is turning back.", "Open the thing you've been avoiding, just open it.", "There's one thing you keep avoiding, and you know which."]]},
+  {icon:"🤯",name:"Confused",hint:"Too many tabs in my head",pushes:[
+    ["Your brain has 47 tabs open. Close some. Yes, even that one playing music.", "List every worry on paper, then circle just one.", "Your head is noisy and every thought wants to be first."],
+    ["Confused means you are about to learn something. Annoying, but true.", "Explain the problem out loud to a friend or a water bottle.", "You don't understand it yet, and that's frustrating."],
+    ["You don't need every answer before lunch.", "Write the one question that matters most.", "You want the full answer before you do anything."],
+    ["Mixed-up thoughts are like earphones. Pull gently, one knot.", "Pick one worry and write its next step.", "One worry has tied itself to five others."],
+    ["Two good options is a nice problem wearing a scary mask.", "List one plus and one minus for each.", "Two choices, and you keep going back and forth."],
+    ["If it's all urgent, someone has broken the label maker.", "Mark tasks: today, later, or not mine.", "Everything feels urgent at the same time."],
+    ["Guessing is allowed. Just call it a test.", "Try the cheapest, smallest version of one idea.", "You're scared of choosing the wrong thing."],
+    ["Asking a \"silly\" question saves hours of serious confusion.", "Send that question to someone who may know.", "You're holding back a question in case it sounds silly."],
+    ["Fog clears faster when you stop driving in circles.", "Take 10 quiet minutes away from the screen.", "You've thought about it so much that it's all blurry."],
+    ["Split facts from fears. They like to wear the same shirt.", "Make two columns: I know, I imagine.", "You can't tell what's real and what you're only imagining."],
+    ["Debug life like code: change one thing at a time.", "Choose one thing to change today.", "You keep trying the same fix and feel more lost."],
+    ["The answer may be hiding behind a better question.", "Rewrite your problem as \"How can I...?\"", "You've asked \"why me\" but not yet \"how now\"."],
+    ["You're not slow. The thing is actually complicated.", "Break it into three parts and start with the easiest.", "You're wondering if you're the only one not getting it."],
+    ["Your head is for thinking, not for storing 90 reminders.", "Move your to-dos onto paper.", "You're trying to remember everything at once."],
+    ["Ten opinions, one headache. Choose your advisors.", "Pick two people whose view really helps.", "Everyone has advice and none of it matches."],
+    ["Flip a coin. Notice which side you secretly hoped for.", "Write down that hope.", "Deep down you may already be leaning one way."],
+    ["Not deciding today can be a decision, if you set a date.", "Fix a day to decide and note it.", "People are waiting and you're not ready to answer."],
+    ["Imagine your friend had this problem. You'd be brilliant.", "Write the advice you'd give them.", "You'd know what to say if it were someone else."],
+    ["Reading it five times? Try drawing it once.", "Sketch the problem with boxes and arrows.", "You've read it again and again and it still won't click."],
+    ["Perfect clarity is rare. Enough clarity is plenty.", "List what you need to know to take one step.", "You're waiting to be completely sure."],
+    ["The loudest thought is not always the smartest.", "Write it down and check if it's really true.", "One thought is shouting over all the others."],
+    ["Somewhere, someone has solved a cousin of this problem.", "Search for one example and read it.", "You feel like no one has faced this exact mess."],
+    ["When stuck between yes and no, try \"not like this\".", "Write one third option.", "It's stuck between yes and no."],
+    ["Late-night thinking adds drama for free.", "If it's late, note it and revisit in the morning.", "It's late, and the problem suddenly looks huge."],
+    ["Start at the end. What would \"solved\" look like?", "Describe it in two lines.", "You know you're unhappy, but not what you want instead."],
+    ["You can be unsure and still be kind to yourself.", "Take five slow breaths, then look again.", "Not knowing is making you hard on yourself."],
+    ["Overthinking is thinking that forgot to get off the bus.", "Do one small action related to it.", "You've been circling the same thought all day."],
+    ["Big words hiding the problem? Use small ones.", "Explain it as if to a ten-year-old.", "The words around this problem are making it feel bigger."],
+    ["Some knots open when you leave them for a while.", "Do a simple chore and let your mind wander.", "You've pushed at it so hard that nothing moves."],
+    ["You don't have to choose forever. Just for now.", "Pick a choice you can easily undo.", "It feels like this choice will decide your whole life."],
+    ["Confusion and curiosity are neighbours. Visit the nicer one.", "Write three things you want to find out.", "Not knowing what comes next is making you uneasy."],
+    ["Even experts say \"let me check\". It's a fine sentence.", "Check one fact you've been assuming.", "You're afraid to admit you're not sure."]]},
+  {icon:"🔋",name:"Tired",hint:"Battery at 3%",pushes:[
+    ["Even your phone gets to charge without feeling guilty.", "Put the screen away and rest quietly for 10 minutes.", "You've been going and going, and even resting feels like a task."],
+    ["Today, slow progress is still progress. Tortoise mode is allowed.", "Choose one task that can honestly wait until tomorrow.", "You're running low and still pushing yourself."],
+    ["Rest is not a reward for finishing everything. Nobody finishes everything.", "Sit back and close your eyes for a few minutes.", "You feel you can't stop until everything is done."],
+    ["You're a person, not a server with 99.9% uptime.", "Schedule a real break today.", "You expect yourself to be \"on\" all the time."],
+    ["The work will still be there. Annoyingly loyal.", "Step away from it for 10 minutes.", "Work keeps playing in your head even after hours."],
+    ["Low battery is a message, not a character flaw.", "Say no to one optional thing.", "You said yes again, even with nothing left."],
+    ["Doing less today is allowed.", "Choose your one must-do and let the rest wait.", "The list is long and your energy is short."],
+    ["Even cricket has drinks breaks, and they're professionals.", "Get up, stretch, and look out of a window.", "You haven't looked up from your work in ages."],
+    ["Your shoulders are trying to become earrings. Let them down.", "Relax your jaw and shoulders and breathe slowly.", "Your body is tense and you only just noticed."],
+    ["Scrolling is not resting. It just wears pyjamas.", "Put the phone face down for 10 minutes.", "You picked up the phone to rest and feel worse."],
+    ["You've carried a lot. No wonder your arms are complaining.", "Ask someone to help with one thing.", "You've been handling it all by yourself."],
+    ["Not every message needs an instant reply.", "Mute notifications for a short while.", "Every notification feels like one more demand."],
+    ["A tired mind writes scary stories. Don't publish them.", "Park big decisions until you've rested.", "At this hour, every problem looks bigger."],
+    ["Quiet is also good company.", "Sit somewhere calm without any screen.", "There's noise all around and you want it to stop."],
+    ["You don't have to be the fun one every single day.", "Give yourself permission to be simple today.", "People expect your energy and you have none to give."],
+    ["Tonight's sleep is tomorrow's best teammate.", "Pick a time to put the screen away tonight.", "You're tired, yet you keep delaying sleep."],
+    ["Half done with care is fine for now.", "Note where you stopped so restarting is easy.", "You feel bad for not finishing."],
+    ["You've survived many long days. Be proud, then be seated.", "Sit comfortably and do nothing on purpose.", "You've been strong for many days in a row."],
+    ["Fresh air does not send invoices.", "Step outside or open a window.", "You've been indoors and on a screen for too long."],
+    ["Your best changes from day to day. Today's size is okay.", "Lower one target to a kinder level.", "You're angry at yourself for not doing more."],
+    ["The inbox is bottomless. You are not.", "Answer only what really can't wait.", "You clear messages and new ones keep coming."],
+    ["Soft music, soft pace, softer voice to yourself.", "Play one calm song and just listen.", "You're speaking to yourself more harshly than you'd speak to a friend."],
+    ["Weekends are not bonus workdays in disguise.", "Plan one restful thing for your next day off.", "Your day off somehow turned into more chores."],
+    ["Being tired doesn't mean you're behind.", "Write one thing you did manage today.", "You feel like you did nothing, though you were busy all day."],
+    ["Heroes wear capes. Sensible heroes also take naps.", "If you can, lie down for a short while.", "You want to lie down but feel you haven't earned it."],
+    ["A messy room can wait. It has no meetings.", "Leave one chore for tomorrow, guilt free.", "The chores are staring at you."],
+    ["Saying \"I'm tired\" is honest, not weak.", "Tell someone close how your day really went.", "You keep saying \"I'm fine\" when you're worn out."],
+    ["Slow is a speed too.", "Do your next task gently, without rushing.", "You're rushing even though you have nothing left."],
+    ["You can't pour chai from an empty kettle.", "Do one thing that is only for you.", "You've been giving to everyone and skipping yourself."],
+    ["The urge to do one last thing has many brothers.", "Choose a stopping point and keep it.", "\"Just one more thing\" has happened five times already."],
+    ["Comfort is underrated engineering.", "Make your space a little cosier.", "Even your own space doesn't feel restful right now."],
+    ["If tiredness keeps staying, it deserves real attention.", "If it has lasted for weeks, plan a doctor's visit.", "You sleep, you wake up, and you're still tired."]]},
+  {icon:"😄",name:"Need a smile",hint:"Make my day lighter",pushes:[
+    ["Why do programmers prefer dark mode? Because light attracts bugs.", "Send this joke to someone you haven't talked to lately.", "It's been a long day and your face forgot how to relax."],
+    ["Official notice: you are doing better than your 2 a.m. thoughts say.", "Play one favourite song and dance badly. Badly is important.", "Your own thoughts have been rude to you lately."],
+    ["There are 10 kinds of people: those who read binary and those who don't.", "Test this joke on a friend and watch their face.", "You could use something that's so silly it works."],
+    ["Your code worked first time? Please sit down, you may be dreaming.", "Tell someone your funniest work moment.", "Work has been all problems and no applause."],
+    ["Your bed and your alarm are still not on speaking terms.", "Give your alarm a silly new name.", "The morning started as a fight you didn't win."],
+    ["\"Five minutes more\" is the world's most flexible unit of time.", "Send a friend your best excuse ever.", "You've been postponing things with great talent."],
+    ["Somewhere a printer is jamming for no reason. At least you aren't a printer.", "Draw a tiny angry printer.", "Even small things are refusing to cooperate today."],
+    ["You've had 100% success at reaching today. Great record.", "Clap for yourself once. Yes, really.", "You feel like today you achieved nothing."],
+    ["A bug is just a feature with poor marketing.", "Rename one problem as a \"surprise feature\".", "Something broke and you're the one holding it."],
+    ["Meetings: where minutes are kept and hours are lost.", "Share a kind laugh with a teammate.", "You've sat through enough talking for one week."],
+    ["Your plant thinks you're a generous rain god.", "Say hello to a plant. It won't judge.", "You've been feeling a bit unnoticed."],
+    ["\"I'll just check one video,\" said everyone, two hours ago.", "Show a friend one clip that made you laugh.", "You opened your phone for one minute. We know."],
+    ["Socks vanish in the wash to start new lives.", "Wear your happiest pair.", "Ordinary life is being very ordinary."],
+    ["The fridge light is always glad to see you.", "Make yourself smile in any mirror for ten seconds.", "You've been looking at yourself only to find faults."],
+    ["WiFi: invisible, moody, and loved by all. A true celebrity.", "Invent a funny WiFi name.", "Something small has been testing your patience."],
+    ["You're not clumsy. The floor just likes you.", "Remember a silly moment and enjoy it again.", "You did something awkward and it's still replaying."],
+    ["Autocorrect has ended more conversations than arguments have.", "Share your worst autocorrect story.", "You typed something and your phone had other ideas."],
+    ["\"Reply all\" is the extreme sport of office life.", "Be grateful for one email you didn't send.", "You're nervous about a message you sent or might send."],
+    ["You're the main character. Today's episode is just a slow one.", "Give today a dramatic episode title.", "Today feels slow, like nothing is happening."],
+    ["Laptop fan roaring? It's clapping for your 40 tabs.", "Close five tabs and bow.", "You've got too much open, on screen and in your head."],
+    ["Adulthood is mostly asking what to cook, forever.", "Ask someone at home about their favourite dish.", "The same daily questions are getting boring."],
+    ["Somebody's face lights up when your name appears. Go check.", "Send \"Thinking of you\" to one person.", "You're missing someone, or wondering if they miss you."],
+    ["A group photo always has one person mid-blink. Legends.", "Find an old funny photo and share it kindly.", "You've been feeling far from the good old days."],
+    ["Lift buttons don't work faster if pressed ten times. We still try.", "Catch yourself doing something silly and grin.", "You're impatient for something to move."],
+    ["Your search history knows how hard you try.", "Look up one wonderfully useless fact.", "Your brain wants a break from serious things."],
+    ["The best dance moves happen when no one is recording.", "Do a 20-second victory dance.", "You've been sitting stiff and serious for hours."],
+    ["Ctrl+Z should work on haircuts.", "List what else needs an undo button.", "There's something you wish you could redo."],
+    ["You remembered a password on the first try? Celebrate.", "Treat yourself to one small happy thing.", "You managed something small and nobody noticed."],
+    ["Compliments are free and have excellent delivery speed.", "Give one honest compliment.", "You want to feel a little warmth today."],
+    ["Include the quiet one. They often have the best punchline.", "Ask someone quiet what made them smile today.", "You know how it feels to be left out of the fun."],
+    ["If life gives you a 404, try another link.", "Try one thing you've never tried, even a tiny one.", "Something didn't work out the way you hoped."],
+    ["You made it to the bottom of another push. Professional push collector.", "Share your favourite one with someone.", "You're still here, still looking for something good."]]}
+];
+// [song, artist]: add your own favourites here
+const SONGS = {
+  "Off track":{
+    Hindi:[["Ruk Jaana Nahin", "Kishore Kumar"], ["Ilahi", "Arijit Singh"], ["Zinda", "Siddharth Mahadevan"], ["Kar Har Maidaan Fateh", "Sukhwinder Singh, Shreya Ghoshal"], ["Aashayein", "KK"], ["Yun Hi Chala Chal", "Udit Narayan, Hariharan, Kailash Kher"]],
+    English:[["Unwritten", "Natasha Bedingfield"], ["Hall of Fame", "The Script ft. will.i.am"], ["Rise Up", "Andra Day"], ["The Climb", "Miley Cyrus"], ["Fight Song", "Rachel Platten"], ["Don't Stop Believin'", "Journey"]]},
+  "Confused":{
+    Hindi:[["Iktara", "Kavita Seth"], ["Love You Zindagi", "Amit Trivedi, Jasleen Royal"], ["Phir Se Ud Chala", "Mohit Chauhan"], ["Kun Faya Kun", "A.R. Rahman, Javed Ali, Mohit Chauhan"], ["Zindagi Kaisi Hai Paheli", "Manna Dey"], ["Aao Milo Chalo", "Shaan, Ustad Sultan Khan"]],
+    English:[["Let It Be", "The Beatles"], ["Three Little Birds", "Bob Marley & The Wailers"], ["Vienna", "Billy Joel"], ["Weightless", "Marconi Union"], ["Shake It Out", "Florence + The Machine"], ["Somewhere Only We Know", "Keane"]]},
+  "Tired":{
+    Hindi:[["Kabira", "Tochi Raina, Rekha Bhardwaj"], ["Safarnama", "Lucky Ali"], ["Khaabon Ke Parinday", "Mohit Chauhan, Alyssa Mendonsa"], ["Kho Gaye Hum Kahan", "Jasleen Royal, Prateek Kuhad"], ["Aaoge Jab Tum", "Ustad Rashid Khan"], ["Musafir Hoon Yaaron", "Kishore Kumar"]],
+    English:[["Here Comes the Sun", "The Beatles"], ["Sunday Best", "Surfaces"], ["Put Your Records On", "Corinne Bailey Rae"], ["Banana Pancakes", "Jack Johnson"], ["Better Together", "Jack Johnson"], ["Bloom", "The Paper Kites"]]},
+  "Need a smile":{
+    Hindi:[["Badtameez Dil", "Benny Dayal"], ["Gallan Goodiyaan", "Shankar Mahadevan, Sukhwinder Singh & others"], ["Senorita", "Farhan Akhtar, Hrithik Roshan, Abhay Deol"], ["London Thumakda", "Labh Janjua, Sonu Kakkar, Neha Kakkar"], ["Koi Kahe Kehta Rahe", "Shankar Mahadevan, Shaan, KK"], ["Ek Ladki Bheegi Bhaagi Si", "Kishore Kumar"]],
+    English:[["Happy", "Pharrell Williams"], ["Don't Stop Me Now", "Queen"], ["Walking on Sunshine", "Katrina and the Waves"], ["Uptown Funk", "Mark Ronson ft. Bruno Mars"], ["Can't Stop the Feeling!", "Justin Timberlake"], ["Best Day of My Life", "American Authors"]]}
+};
+// ==========================
+
+const $ = s => document.querySelector(s), root = document.documentElement;
+root.classList.add("js");
+const store = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+};
+root.dataset.theme = store.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#theme").onclick = () => {
+  const t = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = t; store.set("theme", t);
+};
+$("#creator").textContent = CONFIG.creator;
+
+const answer = $("#answer");
+function show(mood, i){
+  mood.pos = (i + 1) % mood.pushes.length;
+  const [push, task, feel = "", badge = ""] = mood.pushes[i]; // push, 10-minute step, opening line, label
+  const tunes = Object.entries(SONGS[mood.name]).map(([lang, l]) => [lang, ...l[i % l.length]]);
+  answer.innerHTML = '<p class="badge"></p><p class="feel"></p><p class="big"></p><p class="task"></p><div class="songs"></div><div class="row"><button id="again">Another push</button><button id="wa">Share on WhatsApp</button><button id="ig">Share to Instagram</button><button id="copy">Copy</button></div><p id="shared" role="status" style="color:var(--muted);margin-top:10px"></p>';
+  answer.querySelector(".badge").textContent = badge;
+  answer.querySelector(".feel").textContent = feel;
+  answer.querySelector(".big").textContent = push;
+  answer.querySelector(".big").classList.toggle("long", push.length > 160);
+  answer.querySelector(".task").textContent = "Next 10 minutes: " + task;
+  answer.querySelector(".songs").innerHTML = tunes.map(() => '<div class="song"><div><small></small><b></b><span></span></div><div class="row"><a class="btn" target="_blank" rel="noopener">▶ YouTube</a><a class="btn" target="_blank" rel="noopener">▶ Spotify</a></div></div>').join("");
+  answer.querySelectorAll(".song").forEach((card, n) => {
+    const [lang, song, artist] = tunes[n], q = encodeURIComponent(song + " " + artist), [yt, sp] = card.querySelectorAll("a");
+    card.querySelector("small").textContent = "🎵 " + lang + " song";
+    card.querySelector("b").textContent = song;
+    card.querySelector("span").textContent = artist;
+    yt.href = "https://www.youtube.com/results?search_query=" + q;
+    sp.href = "https://open.spotify.com/search/" + q;
+  });
+  answer.classList.remove("pop"); void answer.offsetWidth; answer.classList.add("pop");
+  $("#again").onclick = () => show(mood, (i + 1) % mood.pushes.length);
+  const link = location.protocol.startsWith("http") ? location.href.split("#")[0] : "";
+  const text = `${mood.icon} My mood: ${mood.name}\n"${push}"\n${tunes.map(t => "🎵 " + t[1] + " by " + t[2]).join("\n")}${link ? "\n\nGet your push: " + link : ""}`;
+  const say = m => { $("#shared").textContent = m };
+  $("#wa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  $("#copy").onclick = async () => {
+    try{ await navigator.clipboard.writeText(text); say("Copied ✓") }
+    catch(e){ say("Could not copy. Please select the text and copy it.") }
+  };
+  // Instagram does not accept text from websites, so we make a story picture
+  $("#ig").onclick = () => storyImage(mood, push, tunes).toBlob(async blob => {
+    const file = new File([blob], "a-little-push.png", {type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file]}); return }
+      catch(e){ if(e.name === "AbortError") return }
+    }
+    const u = URL.createObjectURL(blob);
+    Object.assign(document.createElement("a"), {href:u, download:file.name}).click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+    say("Picture saved. Open Instagram and add it to your story or post.");
+  });
+}
+function storyImage(mood, push, tunes){
+  const c = Object.assign(document.createElement("canvas"), {width:1080, height:1920}), x = c.getContext("2d");
+  const g = x.createLinearGradient(0,0,1080,1920);
+  g.addColorStop(0,"#0b0a10"); g.addColorStop(.6,"#2a1c55"); g.addColorStop(1,"#a83c0c");
+  x.fillStyle = g; x.fillRect(0,0,1080,1920);
+  x.textAlign = "center"; x.fillStyle = "#fff";
+  const font = (w,n) => x.font = `${w} ${n}px -apple-system,"Segoe UI",Roboto,sans-serif`;
+  font(400,160); x.fillText(mood.icon, 540, 460);
+  font(600,48); x.fillText("My mood: " + mood.name, 540, 580);
+  let size = 80, lines;
+  do{ // shrink the text until it fits
+    size -= 4; font(700,size); lines = [""];
+    push.split(" ").forEach(w => {
+      const t = (lines[lines.length-1] + " " + w).trim();
+      if(x.measureText(t).width > 900 && lines[lines.length-1]) lines.push(w); else lines[lines.length-1] = t;
+    });
+  }while(lines.length * size * 1.35 > 720 && size > 16);
+  lines.forEach((l,i) => x.fillText(l, 540, 700 + size + i*size*1.35, 900));
+  font(500,40); tunes.forEach((t,n) => x.fillText("🎵 " + t[1] + " · " + t[2], 540, 1500 + n*70, 960));
+  font(700,54); x.fillText("A Little Push", 540, 1720);
+  return c;
+}
+MOODS.forEach(m => {
+  for(let i = m.pushes.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [m.pushes[i], m.pushes[j]] = [m.pushes[j], m.pushes[i]] } // shuffle
+  const b = document.createElement("button");
+  b.className = "mood"; b.setAttribute("aria-pressed","false");
+  b.innerHTML = `<i>${m.icon}</i><b>${m.name}</b><small>${m.hint}</small>`;
+  b.onclick = () => {
+    const off = b.getAttribute("aria-pressed") === "true"; // tap again to see all moods
+    document.querySelectorAll(".mood").forEach(x => x.setAttribute("aria-pressed", x === b && !off));
+    $("#moods").classList.toggle("picked", !off);
+    if(off){ answer.innerHTML = '<p class="big">Pick one above. No wrong answers. Nobody is left out.</p>'; return }
+    show(m, m.pos || 0);
+    answer.scrollIntoView({block:"start"});
+  };
+  $("#moods").append(b);
+});
+
+const findMood = n => MOODS.find(m => m.name.toLowerCase() === String(n).trim().toLowerCase());
+// puts a push next in line for its mood
+const addPush = (mood, text, badge) => mood.pushes.splice(mood.pos || 0, 0, [text, "Take one small step that fits this push.", "", badge]);
+const item = text => Object.assign(document.createElement("li"), {textContent:text});
+MOODS.forEach(m => $("#mood").add(new Option(m.icon + " " + m.name, m.name)));
+
+// pushes saved by this visitor
+let saved = [];
+try{ saved = JSON.parse(store.get("pushes")) || [] }catch(e){}
+function list(){
+  $("#list").replaceChildren(...saved.map(x => item(typeof x === "string" ? x : findMood(x.mood)?.icon + " " + x.text)));
+}
+saved.forEach(x => { const m = findMood(x.mood); if(m) addPush(m, x.text, "✍️ Your push") });
+list();
+
+// pushes you approved: one per line in community.txt as  Mood | push | name
+fetch("community.txt", {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(file => {
+  file.split("\n").forEach(line => {
+    if(line.trim().startsWith("#")) return;
+    const [moodName, text, name] = line.split("|").map(x => x.trim());
+    const m = findMood(moodName);
+    if(!m || !text) return;
+    addPush(m, text, "💛 Loved by the creator" + (name ? " · from " + name : ""));
+    $("#lovedList").prepend(item(`${m.icon} ${text}${name ? " (" + name + ")" : ""}`));
+    $("#loved").hidden = false;
+  });
+}).catch(() => {});
+
+// 200 word limit
+function countWords(){
+  const box = $("#mine");
+  let n = (box.value.match(/\S+/g) || []).length;
+  if(n > 200){ box.value = box.value.match(/^\s*(?:\S+\s+){199}\S+/)[0]; n = 200 }
+  $("#count").textContent = n + " / 200 words" + (n === 200 ? " (limit reached)" : "");
+}
+$("#mine").addEventListener("input", countWords);
+const clean = v => v.replace(/[\r\n|]+/g, " ").trim();
+function read(){
+  const text = clean($("#mine").value);
+  if(!text) $("#note").textContent = "Write something first 🙂";
+  return text && {mood:$("#mood").value, text, name:clean($("#who").value)};
+}
+$("#save").onclick = () => {
+  const x = read(); if(!x) return;
+  saved.unshift(x); list(); addPush(findMood(x.mood), x.text, "✍️ Your push"); $("#mine").value = ""; countWords();
+  $("#note").textContent = store.set("pushes", JSON.stringify(saved)) ? "Saved. It is now in your " + x.mood + " pushes on this device." : "Added for now, but your browser would not save it.";
+};
+$("#send").onclick = async () => {
+  const x = read(); if(!x) return;
+  const note = $("#note"), button = $("#send");
+  if(!CONFIG.accessKey){ note.textContent = "Sending is not set up yet."; return }
+  button.disabled = true; note.textContent = "Sending...";
+  try{
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", Accept:"application/json"},
+      body:JSON.stringify({
+        access_key:CONFIG.accessKey,
+        subject:"New push for " + x.mood + " · A Little Push",
+        from_name:"A Little Push",
+        message:`Mood: ${x.mood}\nPush: ${x.text}\nFrom: ${x.name || "not given"}\n\nIf you approve it, add this line to community.txt:\n${x.mood} | ${x.text} | ${x.name}`
+      })
+    });
+    if(!(await res.json()).success) throw new Error("not sent");
+    note.textContent = "Sent 💛 The creator will read it."; $("#mine").value = ""; countWords();
+  }catch(e){ note.textContent = "Could not send. Your text is still here, please try again." }
+  button.disabled = false;
+};
+
+// scroll animations
+const words = $("#story").textContent.split(" ");
+$("#story").replaceChildren(...words.flatMap(w => [Object.assign(document.createElement("span"),{textContent:w})," "]));
+const spans = document.querySelectorAll("#story span");
+function onScroll(){
+  const h = $("#hero");
+  h.style.setProperty("--p", Math.min(1, Math.max(0, scrollY / (h.offsetHeight - innerHeight || 1))));
+  const r = $("#story").getBoundingClientRect();
+  const n = (innerHeight * .85 - r.top) / (r.height + innerHeight * .25) * spans.length;
+  spans.forEach((s,i) => s.classList.toggle("on", i < n));
+}
+addEventListener("scroll", onScroll, {passive:true}); addEventListener("resize", onScroll); onScroll();
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target) } }), {threshold:.1});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

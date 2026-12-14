@@ -1,0 +1,3 @@
+# Approved pushes, one per line:   Mood | push | name
+# Mood must be: Off track, Confused, Tired, or Need a smile
+# Lines starting with # are ignored. The name is optional.
