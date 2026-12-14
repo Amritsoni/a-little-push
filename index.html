@@ -114,7 +114,8 @@ footer{text-align:center;color:var(--muted);padding:40px 16px 60px;border-top:1p
 // ===== EDIT THIS PART =====
 const CONFIG = {
   creator: "a friend",   // your name
-  accessKey: "64b62189-a4fb-4def-b35d-fa2b83260f42"          // free key from web3forms.com, so pushes reach your email
+  accessKey: "481ef0be-44ad-4ce5-8118-e19308e539e4",         // free key from web3forms.com, so pushes reach your email
+  dailyLimit: 2          // how many pushes one person can send you in a day
 };
 const MOODS = [
   {icon:"🧭",name:"Off track",hint:"I lost my direction",pushes:[
@@ -408,10 +409,18 @@ $("#save").onclick = () => {
   saved.unshift(x); list(); addPush(findMood(x.mood), x.text, "✍️ Your push"); $("#mine").value = ""; countWords();
   $("#note").textContent = store.set("pushes", JSON.stringify(saved)) ? "Saved. It is now in your " + x.mood + " pushes on this device." : "Added for now, but your browser would not save it.";
 };
+// daily limit, remembered in the visitor's browser
+let lastSent = null;
+function sentToday(){
+  let v = lastSent;
+  try{ v = JSON.parse(store.get("sent")) || v }catch(e){}
+  return v && v.day === new Date().toDateString() ? v.n : 0;
+}
 $("#send").onclick = async () => {
   const x = read(); if(!x) return;
   const note = $("#note"), button = $("#send");
   if(!CONFIG.accessKey){ note.textContent = "Sending is not set up yet."; return }
+  if(sentToday() >= CONFIG.dailyLimit){ note.textContent = "You have reached today's limit of " + CONFIG.dailyLimit + " 💛 Please come back tomorrow."; return }
   button.disabled = true; note.textContent = "Sending...";
   try{
     const res = await fetch("https://api.web3forms.com/submit", {
@@ -425,7 +434,9 @@ $("#send").onclick = async () => {
       })
     });
     if(!(await res.json()).success) throw new Error("not sent");
-    note.textContent = "Sent 💛 The creator will read it."; $("#mine").value = ""; countWords();
+    lastSent = {day:new Date().toDateString(), n:sentToday() + 1};
+    store.set("sent", JSON.stringify(lastSent));
+    note.textContent = "Sent 💛 The creator will read it. You can send " + Math.max(0, CONFIG.dailyLimit - lastSent.n) + " more today."; $("#mine").value = ""; countWords();
   }catch(e){ note.textContent = "Could not send. Your text is still here, please try again." }
   button.disabled = false;
 };
